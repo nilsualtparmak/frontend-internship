@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WearCast - Kayıt Ol</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>WearCast</h1>
+            <p>Yapay Zeka Kıyafet Asistanı</p>
+        </div>
+
+        <div class="signup-content">
+            <div class="signup-form">
+                <h2>Hesap Oluştur</h2>
+                <p class="subtitle">Kişiselleştirilmiş kıyafet önerileri için hesabınızı oluşturun.</p>
+
+                <form id="signupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Ad *</label>
+                            <input type="text" name="firstName" id="firstName" required placeholder="Adınız">
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Soyad *</label>
+                            <input type="text" name="lastName" id="lastName" required placeholder="Soyadınız">
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-posta Adresi *</label>
+                        <input type="email" id="email" name="email" required placeholder="ornek@email.com">
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Şifre *</label>
+                        <div class="password-container">
+                            <input type="password" id="password" name="password" required placeholder="••••••••">
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Şifre Tekrar *</label>
+                        <div class="password-container">
+                            <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="••••••••">
+                            <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">Cinsiyet *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Seçiniz</option>
+                                <option value="male">Erkek</option>
+                                <option value="female">Kadın</option>
+                                <option value="other">Diğer</option>
+                            </select>
+                            <span class="error-message" id="genderError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Yaş *</label>
+                            <input type="number" id="age" name="age" required min="13" max="120" placeholder="Yaşınız">
+                            <span class="error-message" id="ageError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Şehir *</label>
+                        <input type="text" id="city" name="city" required placeholder="Şehriniz">
+                        <span class="error-message" id="cityError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="terms-checkbox">
+                            <input type="checkbox" id="termsAccepted" required>
+                            <span class="checkmark"></span>
+                            <span class="terms-text">
+                                <a href="#" target="_blank">Kullanım Şartları</a> ve 
+                                <a href="#" target="_blank">Gizlilik Politikası</a>'nı kabul ediyorum
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="signup-button" id="signupButton">
+                        <span class="button-text">Hesap Oluştur</span>
+                        <div class="loading-spinner" id="loadingSpinner"></div>
+                    </button>
+                </form>
+
+                <div class="signin-link">
+                    <p>Zaten hesabınız var mı? <a href="signin.html" id="signinLink">Giriş yap</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html> 

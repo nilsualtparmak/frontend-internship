@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WearCast - Kıyafet Önerisi Chatbot</title>
+    <link rel="stylesheet" href="style.css" />
+    
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Çevrimiçi</span>
+            </div>
+            <div class="auth-buttons" id="authButtons">
+                <button class="auth-button" id="authButton" onclick="window.location.href='/signin.html'">
+                    <span id="authText">Giriş Yap</span>
+                </button>
+            </div>
+            <div class="user-menu hidden" id="userMenu">
+                <button id="userMenuButton" class="user-button">
+                    <span id="userNameText">Kullanıcı</span> ▼
+                </button>
+                <div id="userDropdown" class="user-dropdown hidden">
+                    <button id="profileBtn">Profilim</button>
+                    <button id="logoutBtn">Çıkış Yap</button>
+                </div>
+            </div>
+
+            <h1 id="appTitle">WearCast</h1>
+            <p id="appSubtitle">Yapay Zeka Kıyafet Asistanı</p>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <div class="welcome-message" id="welcomeMessage">
+                <h3>Merhaba! 👋</h3>
+                <p>Size bulunduğunuz konumdaki hava durumuna göre ne giyeceğinizi önerebilirim. Hangi kıyafeti giymek istediğinizi sorun!</p>
+                <div class="suggestion-buttons">
+                    <button class="suggestion-button" onclick="sendSuggestion('Bugün ne giysem?')">Bugün ne giysem?</button>
+                    <button class="suggestion-button" onclick="sendSuggestion('Hava durumuna göre nasıl giyinmeliyim?')">Hava durumuna göre nasıl giyinmeliyim?</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-container">
+                <input
+                    type="text"
+                    class="message-input"
+                    id="messageInput"
+                    placeholder="Mesajınızı yazın..."
+                    maxlength="200"
+                />
+            </div>
+            <button class="send-button" id="sendButton" onclick="sendMessage()">
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Giriş Yapın veya Devam Edin</h3>
+                <button class="close-modal" id="closeAuthModal" style="display:none">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-options">
+                    <a href="signin.html" class="auth-option">
+                        <span class="auth-icon">🔐</span>
+                        <span class="auth-text">Giriş Yap</span>
+                    </a>
+                    <a href="signup.html" class="auth-option">
+                        <span class="auth-icon">📝</span>
+                        <span class="auth-text">Hesap Oluştur</span>
+                    </a>
+                    <button class="auth-option" id="guestContinueBtn" style="border:none; background:none; cursor:pointer;">
+                        <span class="auth-icon">👤</span>
+                        <span class="auth-text">Misafir Olarak Devam Et</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>👤 Profil Bilgileri</h2>
+            <p><strong>Ad:</strong> <span id="profileName">...</span></p>
+            <p><strong>Soyad:</strong> <span id="profileSurname">...</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">...</span></p>
+            <p><strong>Yaş:</strong> <span id="profileAge">...</span></p>
+            <p><strong>Cinsiyet:</strong> <span id="profileGender">...</span></p>
+            <p><strong>Şehir:</strong> <span id="profileCity">...</span></p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>

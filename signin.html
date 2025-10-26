@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WearCast - Giriş Yap</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>WearCast</h1>
+            <p>Yapay Zeka Kıyafet Asistanı</p>
+        </div>
+
+        <div class="signin-content">
+            <div class="signin-form">
+                <h2>Hoş Geldiniz!</h2>
+                <p class="subtitle">Hesabınıza giriş yapın ve kişiselleştirilmiş kıyafet önerilerini keşfedin.</p>
+
+                <form id="signinForm">
+                    <div class="form-group">
+                        <label for="email">E-posta Adresi</label>
+                        <input type="email" id="email" name="email" required placeholder="ornek@email.com">
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Şifre</label>
+                        <div class="password-container">
+                            <input type="password" id="password" name="password" required placeholder="••••••••">
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Beni hatırla
+                        </label>
+                        <a href="#" class="forgot-password" id="forgotPasswordBtn">Şifremi unuttum</a>
+                    </div>
+
+                    <button type="submit" class="signin-button" id="signinButton">
+                        <span class="button-text">Giriş Yap</span>
+                        <div class="loading-spinner" id="loadingSpinner"></div>
+                    </button>
+                </form>
+
+                <div class="signup-link">
+                    <p>Henüz hesabınız yok mu? <a href="signup.html" id="signupLink">Kayıt ol</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Şifremi Unuttum</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>E-posta adresinizi girin, şifrenizi sıfırlamak için size bir bağlantı göndereceğiz.</p>
+                <form id="forgotPasswordForm">
+                    <div class="form-group">
+                        <label for="resetEmail">E-posta Adresi</label>
+                        <input type="email" id="resetEmail" name="resetEmail" required placeholder="ornek@email.com">
+                        <span class="error-message" id="resetEmailError"></span>
+                    </div>
+                    <button type="submit" class="reset-button" id="resetButton">
+                        <span class="button-text">Şifre Sıfırlama Bağlantısı Gönder</span>
+                        <div class="loading-spinner" id="resetLoadingSpinner"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
